@@ -3,6 +3,7 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Testes com pytest](https://img.shields.io/badge/testes-pytest-0A9EDC?logo=pytest&logoColor=white)
 ![Interface](https://img.shields.io/badge/interface-linha%20de%20comando-4D4D4D)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-16A34A)](LICENSE)
 
 Ferramenta de linha de comando em **Python** que acompanha o preço de produtos em lojas online, guarda o histórico, gera gráficos e **avisa quando o preço cai abaixo do valor que você quer pagar**.
 
@@ -26,6 +27,7 @@ Ferramenta de linha de comando em **Python** que acompanha o preço de produtos 
 - [Problemas comuns](#problemas-comuns)
 - [Próximos passos](#próximos-passos)
 - [Como contribuir](#como-contribuir)
+- [Licença](#licença)
 
 ## Teste em 1 minuto
 
@@ -190,6 +192,7 @@ monitor-de-precos/
 ├── produto_exemplo.png   # gráfico de exemplo deste README
 ├── demonstracao.svg      # terminal mostrado no topo deste README
 ├── requirements.txt      # dependências
+├── LICENSE               # licença MIT
 └── dados/                # criada ao usar (não vai para o GitHub)
 ```
 
@@ -219,6 +222,10 @@ Use para acompanhar poucos produtos, com consultas espaçadas (uma ou duas vezes
 Achou uma loja que não funciona ou teve uma ideia? [Abra uma issue](https://github.com/menguevtr/monitor-de-precos/issues) com o link do produto e a mensagem que apareceu. Para mudar o código, rode `python -m pytest` antes de abrir o pull request.
 
 Se o projeto foi útil para você, deixe uma ⭐ para ajudar outras pessoas a encontrarem ele.
+
+## Licença
+
+Este projeto usa a [licença MIT](LICENSE): você pode usar, copiar e modificar o código, desde que mantenha o aviso de autoria.
 
 ---
 
