@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="364" viewBox="0 0 900 364" role="img" aria-label="Terminal com os comandos verificar e listar do Monitor de Preços">
+<rect width="900" height="364" rx="10" fill="#0f172a"/>
+<circle cx="22" cy="21" r="6" fill="#475569"/><circle cx="42" cy="21" r="6" fill="#475569"/><circle cx="62" cy="21" r="6" fill="#475569"/>
+<g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="15" xml:space="preserve">
+<text x="20" y="66" fill="#7dd3fc" style="white-space:pre">$ python monitor.py verificar</text>
+<text x="20" y="90" fill="#86efac" style="white-space:pre">• Fone Bluetooth: R$ 189,90 (▼ R$ 40,00)</text>
+<text x="20" y="138" fill="#fde047" style="white-space:pre">🔔 ALERTA: O preço de &quot;Fone Bluetooth&quot; caiu para R$ 189,90 (alvo: R$ 199,90, R$ 10,00 abaixo).</text>
+<text x="20" y="186" fill="#e2e8f0" style="white-space:pre">• Teclado mecânico: R$ 254,90 (▲ R$ 5,00)</text>
+<text x="20" y="234" fill="#7dd3fc" style="white-space:pre">$ python monitor.py listar</text>
+<text x="20" y="258" fill="#94a3b8" style="white-space:pre">ID  PRODUTO                                  ATUAL         MENOR          ALVO</text>
+<text x="20" y="282" fill="#94a3b8" style="white-space:pre">------------------------------------------------------------------------------</text>
+<text x="20" y="306" fill="#86efac" style="white-space:pre">1   Fone Bluetooth                       R$ 189,90     R$ 189,90     R$ 199,90 🔔</text>
+<text x="20" y="330" fill="#e2e8f0" style="white-space:pre">2   Teclado mecânico                     R$ 254,90     R$ 249,90     R$ 220,00</text>
+</g>
+</svg>
