@@ -5,6 +5,7 @@ Exemplos:
     python monitor.py listar
     python monitor.py verificar
     python monitor.py grafico 1
+    python monitor.py grafico
     python monitor.py remover 1
 """
 
@@ -17,7 +18,7 @@ import requests
 from precos.alertas import alertar, formatar_reais
 from precos.armazenamento import Armazenamento
 from precos.extrator import PrecoNaoEncontrado, buscar_preco
-from precos.grafico import gerar_grafico
+from precos.grafico import gerar_grafico, gerar_grafico_comparativo
 
 PAUSA_ENTRE_LOJAS = 3  # segundos, para não sobrecarregar os sites
 
@@ -103,12 +104,20 @@ def comando_verificar(args, banco):
 
 
 def comando_grafico(args, banco):
-    produto = next((p for p in banco.carregar_produtos() if p["id"] == args.id), None)
-    if produto is None:
-        print(f"Não existe produto com id {args.id}.")
-        return 1
+    produtos = {p["id"]: p for p in banco.carregar_produtos()}
+    ids = list(dict.fromkeys(args.ids)) or list(produtos)
+    for produto_id in ids:
+        if produto_id not in produtos:
+            print(f"Não existe produto com id {produto_id}.")
+            return 1
+
+    itens = [(produtos[i], banco.historico(i)) for i in ids]
+    pasta = banco.pasta / "graficos"
     try:
-        caminho = gerar_grafico(produto, banco.historico(produto["id"]), banco.pasta / "graficos")
+        if len(args.ids) == 1:
+            caminho = gerar_grafico(*itens[0], pasta)
+        else:
+            caminho = gerar_grafico_comparativo(itens, pasta)
     except ValueError as erro:
         print(erro)
         return 1
@@ -145,8 +154,9 @@ def criar_parser():
     verificar = sub.add_parser("verificar", help="consulta os preços agora")
     verificar.set_defaults(funcao=comando_verificar)
 
-    grafico = sub.add_parser("grafico", help="gera o gráfico do histórico")
-    grafico.add_argument("id", type=int)
+    grafico = sub.add_parser("grafico", help="gera o gráfico de um produto ou compara vários")
+    grafico.add_argument("ids", type=int, nargs="*", metavar="id",
+                         help="um id mostra o preço; vários (ou nenhum) comparam os produtos")
     grafico.set_defaults(funcao=comando_grafico)
 
     remover = sub.add_parser("remover", help="para de monitorar um produto")
