@@ -6,10 +6,13 @@
 
 Ferramenta de linha de comando em **Python** que acompanha o preço de produtos em lojas online, guarda o histórico, gera gráficos e **avisa quando o preço cai abaixo do valor que você quer pagar**.
 
-![Gráfico de exemplo](produto_exemplo.png)
+![Terminal mostrando a consulta de preços e o alerta de queda](demonstracao.svg)
+
+<sub>Saída real do programa, com uma loja fictícia.</sub>
 
 ## Sumário
 
+- [Teste em 1 minuto](#teste-em-1-minuto)
 - [O que ele faz](#o-que-ele-faz)
 - [Como o preço é encontrado](#como-o-preço-é-encontrado)
 - [Tecnologias](#tecnologias)
@@ -20,7 +23,20 @@ Ferramenta de linha de comando em **Python** que acompanha o preço de produtos 
 - [Testes](#testes)
 - [Estrutura](#estrutura)
 - [Uso responsável](#uso-responsável)
+- [Problemas comuns](#problemas-comuns)
 - [Próximos passos](#próximos-passos)
+- [Como contribuir](#como-contribuir)
+
+## Teste em 1 minuto
+
+Depois da [instalação](#instalação), rode os comandos abaixo. Eles usam o [Books to Scrape](https://books.toscrape.com/), um site criado para praticar esse tipo de consulta:
+
+```bash
+python monitor.py adicionar "Livro" "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html" --alvo 60 --seletor ".product_main .price_color"
+python monitor.py listar
+```
+
+Como o livro custa menos que o alvo, o alerta 🔔 aparece na hora. O preço do site está em libras, mas o monitor sempre mostra os valores como R$.
 
 ## O que ele faz
 
@@ -29,7 +45,11 @@ Ferramenta de linha de comando em **Python** que acompanha o preço de produtos 
 - Mostra a variação desde a última consulta (▲ / ▼)
 - Gera um gráfico da evolução do preço com a linha do preço alvo
 - Avisa no terminal e, opcionalmente, **por e-mail** quando o preço chega no alvo
-- Pode rodar sozinho todos os dias com o Agendador de Tarefas do Windows
+- Pode rodar sozinho todos os dias, com o Agendador de Tarefas do Windows ou o cron no Linux/Mac
+
+Exemplo de gráfico, com dados fictícios:
+
+![Gráfico com a evolução do preço e a linha do preço alvo](produto_exemplo.png)
 
 ## Como o preço é encontrado
 
@@ -167,7 +187,8 @@ monitor-de-precos/
 │   ├── test_extrator.py  # conversão e extração de preços
 │   └── test_monitor.py   # alertas, histórico e gráfico
 ├── exemplo_grafico.py    # gera um gráfico de exemplo com dados fictícios
-├── produto_exemplo.png   # gráfico usado no topo deste README
+├── produto_exemplo.png   # gráfico de exemplo deste README
+├── demonstracao.svg      # terminal mostrado no topo deste README
 ├── requirements.txt      # dependências
 └── dados/                # criada ao usar (não vai para o GitHub)
 ```
@@ -192,6 +213,12 @@ Use para acompanhar poucos produtos, com consultas espaçadas (uma ou duas vezes
 - [ ] Suporte a páginas que carregam o preço com JavaScript (Playwright)
 - [ ] Interface web com Streamlit
 - [ ] Rodar na nuvem com GitHub Actions
+
+## Como contribuir
+
+Achou uma loja que não funciona ou teve uma ideia? [Abra uma issue](https://github.com/menguevtr/monitor-de-precos/issues) com o link do produto e a mensagem que apareceu. Para mudar o código, rode `python -m pytest` antes de abrir o pull request.
+
+Se o projeto foi útil para você, deixe uma ⭐ para ajudar outras pessoas a encontrarem ele.
 
 ---
 
