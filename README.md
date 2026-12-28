@@ -46,6 +46,7 @@ Como o livro custa menos que o alvo, o alerta 🔔 aparece na hora. O preço do 
 - Guarda o histórico de preços em CSV
 - Mostra a variação desde a última consulta (▲ / ▼)
 - Gera um gráfico da evolução do preço com a linha do preço alvo
+- Compara todos os produtos em um só gráfico, pela variação em %
 - Avisa no terminal e, opcionalmente, **por e-mail** quando o preço chega no alvo
 - Pode rodar sozinho todos os dias, com o Agendador de Tarefas do Windows ou o cron no Linux/Mac
 
@@ -95,6 +96,9 @@ python monitor.py verificar
 
 # Gerar o gráfico do produto de id 1 (salvo em dados/graficos/)
 python monitor.py grafico 1
+
+# Comparar todos os produtos em um gráfico só (ou escolher: grafico 1 3)
+python monitor.py grafico
 
 # Parar de monitorar
 python monitor.py remover 1
