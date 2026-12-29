@@ -32,6 +32,11 @@ def deve_alertar(produto, preco):
 
 
 def comando_adicionar(args, banco):
+    repetido = next((p for p in banco.carregar_produtos() if p["url"] == args.url), None)
+    if repetido is not None:
+        print(f"Esse produto já está sendo monitorado: \"{repetido['nome']}\" (id {repetido['id']}).")
+        return 1
+
     print("Buscando o preço atual...")
     try:
         preco = buscar_preco(args.url, args.seletor)
