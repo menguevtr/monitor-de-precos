@@ -2,7 +2,8 @@ from datetime import datetime
 
 import pytest
 
-from monitor import comando_grafico, criar_parser, deve_alertar
+import monitor
+from monitor import comando_adicionar, comando_grafico, criar_parser, deve_alertar
 from precos.alertas import formatar_reais, montar_mensagem
 from precos.armazenamento import Armazenamento
 from precos.grafico import (
@@ -66,6 +67,24 @@ def test_nao_adiciona_url_repetida(tmp_path):
     except ValueError:
         return
     raise AssertionError("Deveria ter recusado a URL repetida")
+
+
+def test_comando_adicionar_avisa_produto_repetido(tmp_path, monkeypatch, capsys):
+    consultas = []
+    monkeypatch.setattr(monitor, "buscar_preco",
+                        lambda url, seletor: consultas.append(url) or 100.0)
+    banco = Armazenamento(tmp_path)
+    args = criar_parser().parse_args(
+        ["adicionar", "Fone", "https://loja.com/fone", "--alvo", "80"])
+
+    assert comando_adicionar(args, banco) == 0
+    capsys.readouterr()
+    assert comando_adicionar(args, banco) == 1
+
+    assert '"Fone" (id 1)' in capsys.readouterr().out
+    assert len(consultas) == 1  # não acessa a loja de novo
+    assert len(banco.carregar_produtos()) == 1
+    assert len(banco.historico(1)) == 1
 
 
 def test_variacao_percentual_e_formato():
